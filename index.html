@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FHG Builders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F2EC;
+      --warm-white: #FAF8F4;
+      --charcoal: #1C1C1A;
+      --mid: #5A5A55;
+      --light: #A8A49D;
+      --gold: #B8965A;
+      --gold-light: #D4AE78;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(90, 90, 85, 0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: var(--charcoal);
+      opacity: 0.04;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300;
+      line-height: 1.1;
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--mid);
+      max-width: 440px;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      background: transparent;
+      transition: all 0.25s;
+    }
+
+    .btn:hover {
+      background: var(--charcoal);
+      color: var(--warm-white);
+    }
+
+    .btn-gold {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold);
+      color: var(--warm-white);
+    }
+
+    /* DIVIDER */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 4rem;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(90, 90, 85, 0.15);
+    }
+
+    .divider-text {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 4rem 4rem 6rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 300;
+      margin-bottom: 3.5rem;
+      max-width: 500px;
+      line-height: 1.2;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--cream);
+      padding: 2.5rem 2rem;
+      border-left: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .service-card:hover {
+      border-left-color: var(--gold);
+    }
+
+    .service-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(90, 90, 85, 0.15);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* CTA */
+    .cta {
+      background: var(--charcoal);
+      color: var(--warm-white);
+      padding: 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cta .section-label { color: var(--gold-light); }
+
+    .cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+      max-width: 560px;
+    }
+
+    .cta p {
+      color: var(--light);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-light {
+      border-color: rgba(250, 248, 244, 0.4);
+      color: var(--warm-white);
+    }
+
+    .btn-light:hover {
+      background: var(--warm-white);
+      color: var(--charcoal);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(90, 90, 85, 0.1);
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--light);
+      letter-spacing: 0.05em;
+    }
+
+    /* MOBILE */
+    @media (max-width: 640px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero, .services { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .divider { padding: 2rem 1.5rem; }
+      .cta { padding: 4rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">FHG Builders</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Luxury Residential Construction · Denver, CO</p>
+    <h1>Built for the<br /><em>exceptional.</em></h1>
+    <p class="hero-sub">
+      FHG Builders delivers design-forward luxury homes with in-house design
+      capability, precision craftsmanship, and total project transparency.
+    </p>
+    <div>
+      <a href="#services" class="btn">Our Services</a>
+    </div>
+  </section>
+
+  <div class="divider">
+    <span class="divider-text">Luxury Residential · Denver Metro</span>
+  </div>
+
+  <section class="services" id="services">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Crafted from concept to completion.</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <h3>Design-Build</h3>
+        <p>In-house design and modeling capability means fewer surprises, tighter timelines, and a seamless experience from first sketch to final walkthrough.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <h3>Luxury Residential</h3>
+        <p>Custom homes and high-end renovations built to the exacting standards of the Denver luxury market — from Arvada to Cherry Hills.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <h3>Precision Estimating</h3>
+        <p>Parametric Revit-based estimating gives you accurate, transparent cost data before a single nail is driven.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <p class="section-label">Get In Touch</p>
+    <h2>Ready to build something extraordinary?</h2>
+    <p>Tell us about your project. We work with a select number of clients each year to ensure every build receives our full attention.</p>
+    <a href="mailto:hello@fhgbuilders.com" class="btn btn-light">Start a Conversation</a>
+  </section>
+
+  <footer>
+    <p>© 2026 FHG Builders · Denver, CO</p>
+    <p>Luxury Residential Construction</p>
+  </footer>
+
+</body>
+</html>
